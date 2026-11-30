@@ -289,7 +289,7 @@ function renderDaily() {
   } else if (report.truncated) {
     warns.push(`<p class="radar-message">样本分页已到上限，更早日期可能不完整。请把范围收在近 30 天内。</p>`);
   }
-  return `${warns.join("")}`}]}<|tool_call_begin|>{
+  return `${warns.join("")}
     <div class="radar-stats">
       <article class="radar-stat"><em>上线数</em><strong>${formatNum(report.total)}</strong><span>已开分 ${formatNum(report.scoredCount)}</span></article>
       <article class="radar-stat"><em>均分</em><strong>${report.avgScore ?? "—"}</strong><span>总热度 ${formatNum(report.totalHits)}</span></article>
