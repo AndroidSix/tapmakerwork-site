@@ -3,30 +3,114 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"
+    - cron: "15 */6 * * *"
+  repository_dispatch:
+    types: [release-published]
   workflow_dispatch:
+    inputs:
+      task:
+        description: 选择要执行的任务
+        type: choice
+        default: publish
+        options:
+          - publish
+          - radar
+          - release
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  refresh:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'repository_dispatch' ||
+        inputs.task == 'radar' || inputs.task == 'release')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    env:
+      TASK: ${{ (github.event.schedule == '0 */6 * * *' || inputs.task == 'radar') && 'radar' || 'release' }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch TapTap and Steam boards
+        if: env.TASK == 'radar'
+        run: node scripts/fetch-radar.mjs
+      - name: Sync latest release
+        id: release
+        if: env.TASK == 'release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-release.mjs
+      - name: Save updated data to main
+        id: save
+        if: env.TASK == 'radar' || steps.release.outputs.changed == 'true'
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if [ "$TASK" = "radar" ]; then
+            git add data/radar-snapshot.json data/radar-launches.json
+            message="chore: refresh radar snapshot data"
+          else
+            git add data/release.json
+            message="chore: sync release $RELEASE_TAG"
+          fi
+          if git diff --cached --quiet; then
+            echo "Data unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$message"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: refresh
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+        (needs.refresh.result == 'skipped' ||
+          (needs.refresh.result == 'success' && needs.refresh.outputs.changed == 'true')) }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check radar scripts
+        run: |
+          node --check js/radar-app.js
+          node --check js/radar-core.js
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

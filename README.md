@@ -39,8 +39,6 @@ scripts/sync-release.mjs        # 从 GitHub Releases 同步版本
 assets/                         # 图标、赞助收款码、演示视频
 assets/demo/                    # 核心演示 + 内置工具录屏
 .github/workflows/pages.yml     # GitHub Pages 自动部署
-.github/workflows/radar-data.yml
-.github/workflows/sync-release.yml
 ```
 
 ## 安装包版本同步
@@ -55,7 +53,7 @@ assets/demo/                    # 核心演示 + 内置工具录屏
 node scripts/sync-release.mjs
 ```
 
-Actions：`Sync latest release` 每 6 小时拉取 `AndroidSix/TapMakerWork` 的 latest release；有变化会自动提交并触发 Pages 部署。也可在 Actions 里手动跑，或从主仓发 `repository_dispatch`（`release-published`）即时同步。
+Actions：每 6 小时拉取 `AndroidSix/TapMakerWork` 的最新版本，有变化才写回并发布。在 **Deploy GitHub Pages → Run workflow** 选择 `release` 可手动同步；主仓也可发 `repository_dispatch`（`release-published`）即时同步。
 
 ## 新游雷达网页版
 
@@ -69,7 +67,7 @@ Actions：`Sync latest release` 每 6 小时拉取 `AndroidSix/TapMakerWork` 的
 node scripts/fetch-radar.mjs
 ```
 
-推到 `main` 后，Actions 里的 `Refresh radar snapshot` 大约每 6 小时拉一次并重新发布 Pages。
+Actions 每 6 小时拉一次雷达快照，写回 `main` 后发布。也可手动选择 `radar` 立即刷新。
 
 ## 本地预览
 
@@ -81,13 +79,15 @@ python3 -m http.server 8080
 
 ## 发布
 
-推送 `main` 后，Actions 会跑 `Deploy GitHub Pages`。
-
-仓库 **Settings → Pages → Source** 需为 **GitHub Actions**。
+首次切换时，先在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**，再推送含统一工作流的 `main`。推送 `main`、定时任务写入新数据或同步到新版本后，都由同一个 `deploy` 任务发布。
 
 ```bash
 git push origin main
 ```
+
+如果数据已写入 `main` 但 Pages 部署失败，恢复后可在 **Deploy GitHub Pages → Run workflow** 选择 `publish`，只发布最新的 `main`，不重新抓取数据。
+
+发布后验证：打开 `radar.html` 确认榜单与「每日上线」能加载，页面快照时间对应本次更新；打开首页下载区，确认版本和安装包链接与 `data/release.json` 一致。定时更新只应产生一次 Pages 部署，版本无变化时不部署。
 
 ## 视觉说明
 
