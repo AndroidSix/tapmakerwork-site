@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "27 */4 * * *"
     - cron: "15 */6 * * *"
   repository_dispatch:
     types: [release-published]
@@ -38,7 +38,7 @@ jobs:
     outputs:
       changed: ${{ steps.save.outputs.changed }}
     env:
-      TASK: ${{ (github.event.schedule == '0 */6 * * *' || inputs.task == 'radar') && 'radar' || 'release' }}
+      TASK: ${{ (github.event.schedule == '27 */4 * * *' || inputs.task == 'radar') && 'radar' || 'release' }}
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4

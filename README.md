@@ -67,7 +67,9 @@ Actions：每 6 小时拉取 `AndroidSix/TapMakerWork` 的最新版本，有变�
 node scripts/fetch-radar.mjs
 ```
 
-Actions 每 6 小时拉一次雷达快照，写回 `main` 后发布。也可手动选择 `radar` 立即刷新。
+Actions 计划在每 4 小时的第 27 分钟拉取雷达快照（北京时间 00:27、04:27、08:27、12:27、16:27、20:27），写回 `main` 后发布。
+
+GitHub 的定时触发可能延迟或漏跑。快照未更新时，先在 Actions 查看有没有对应的 `schedule` 运行：没有记录就无法从任务日志定位；有记录则查看 `refresh` 和 `deploy` 的结果。需要立即刷新时，可在 **Deploy GitHub Pages → Run workflow** 选择 `radar`。
 
 ## 本地预览
 
