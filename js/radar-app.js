@@ -557,11 +557,17 @@ function renderMeta() {
     : "正在读取快照";
 }
 
+const tabList = document.getElementById("radar-tabs");
+const tabs = Array.from(tabList.querySelectorAll("[data-tab]"));
+const tabPanel = document.getElementById("radar-panel");
+
 function renderChrome() {
-  document.querySelectorAll("[data-tab]").forEach((button) => {
-    const on = button.getAttribute("data-tab") === state.mainTab;
-    button.setAttribute("aria-selected", on ? "true" : "false");
-  });
+  for (const button of tabs) {
+    const on = button.dataset.tab === state.mainTab;
+    button.setAttribute("aria-selected", String(on));
+    button.tabIndex = on ? 0 : -1;
+    if (on) tabPanel.setAttribute("aria-labelledby", button.id);
+  }
   const isDaily = state.mainTab === "daily";
   channelsNav.hidden = isDaily;
   channelDesc.hidden = isDaily;
@@ -659,12 +665,30 @@ async function loadData(reload) {
   render();
 }
 
-document.getElementById("radar-tabs").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-tab]");
-  if (!button) return;
-  state.mainTab = button.getAttribute("data-tab");
+function selectTab(button) {
+  state.mainTab = button.dataset.tab;
   hideTip();
   render();
+}
+
+tabList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-tab]");
+  if (button) selectTab(button);
+});
+
+tabList.addEventListener("keydown", (event) => {
+  const current = tabs.indexOf(event.target);
+  if (current === -1) return;
+  const next = {
+    ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+    ArrowRight: (current + 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  selectTab(tabs[next]);
+  tabs[next].focus();
 });
 
 channelsNav.addEventListener("click", (event) => {

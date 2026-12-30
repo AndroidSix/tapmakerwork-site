@@ -105,10 +105,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check radar scripts
-        run: |
-          node --check js/radar-app.js
-          node --check js/radar-core.js
+      - name: Check website scripts
+        run: for script in js/*.js; do node --check "$script" || exit; done
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

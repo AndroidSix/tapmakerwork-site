@@ -1,1042 +1,295 @@
-<!-- AI生成 -->
 <!DOCTYPE html>
+<!-- AI生成 -->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="TapMakerWork — TapTap Maker 第三方开源桌面 IDE。真 Runtime 画面选控件、改样式、管交付，支持项目 MCP。macOS / Windows。"
-    />
-    <meta name="theme-color" content="#7C3AED" />
+    <meta name="description" content="TapMakerWork — 面向 TapTap Maker 的第三方开源桌面 IDE。支持实机 UI 编辑、项目交付和网页版新游雷达。桌面版支持 macOS 和 Windows。" />
+    <meta name="color-scheme" content="light dark" />
     <title>TapMakerWork · TapTap Maker 桌面 IDE</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48x48.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <meta name="msapplication-TileImage" content="./assets/icon-192.png" />
+    <script src="./js/site.js"></script>
     <link rel="stylesheet" href="./css/styles.css" />
-    <script>
-      (function () {
-        try {
-          var mode = localStorage.getItem("tmw-theme") || "system";
-          if (mode === "light" || mode === "dark") {
-            document.documentElement.setAttribute("data-theme", mode);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script defer src="./js/download.js"></script>
   </head>
   <body>
-<p data-aigc-mark="1" style="margin:0 0 8px;font-size:10px;line-height:1.3;color:#6b6560;font-weight:400;">AI生成</p>
-
+    <p data-aigc-mark="1" class="aigc-mark">AI生成</p>
+    <a class="skip-link" href="#top">跳到主要内容</a>
     <header class="nav">
       <div class="container nav-inner">
-        <a class="brand" href="#top" aria-label="TapMakerWork 首页">
-          <img
-            class="brand-mark"
-            src="./assets/icon-192.png"
-            width="28"
-            height="28"
-            alt=""
-            decoding="async"
-            fetchpriority="high"
-          />
+        <a class="brand" href="./index.html" aria-label="TapMakerWork 首页">
+          <img class="brand-mark" src="./assets/icon-192.png" width="30" height="30" alt="" />
           TapMakerWork
         </a>
-
-        <div class="nav-right">
-          <ul class="nav-links" id="nav-menu">
-            <li><a href="#demo">演示</a></li>
-            <li><a href="#features">功能</a></li>
-            <li><a href="#tools">工具</a></li>
-            <li><a href="./radar.html">新游雷达</a></li>
-            <li><a href="#roadmap">计划</a></li>
-            <li><a href="#arch">架构</a></li>
-            <li><a href="#download">下载</a></li>
-            <li><a href="#community">社区</a></li>
-            <li><a href="#credits">鸣谢</a></li>
-            <li><a href="#repos">仓库</a></li>
-            <li class="nav-cta">
-              <a
-                class="btn btn-primary btn-sm"
-                id="nav-download"
-                href="https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-arm64.pkg"
-                rel="noopener noreferrer"
-                >下载本机安装包</a
-              >
-            </li>
-          </ul>
-
-          <button
-            type="button"
-            class="theme-toggle"
-            id="theme-toggle"
-            data-mode="system"
-            aria-label="主题：自动，点击切换"
-            title="主题：自动 / 浅色 / 深色"
-          >
-            <svg class="theme-icon" id="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
-              <path d="M8 20h8M12 17v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
-            <span class="theme-label" id="theme-label">自动</span>
-          </button>
-
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-label="打开菜单"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-            id="nav-toggle"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
+        <nav class="nav-links" id="nav-menu" aria-label="主导航">
+          <a href="./radar.html">新游雷达</a>
+          <a href="#features">功能</a>
+          <a href="#demo">演示</a>
+          <a href="#tools">工具</a>
+          <a href="#community">社区</a>
+        </nav>
+        <div class="nav-actions">
+          <details class="theme-menu">
+            <summary class="icon-button" aria-label="外观设置" title="外观设置">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 20h8m-4-3v3" stroke-linecap="round" /></svg>
+              <span>外观</span>
+            </summary>
+            <fieldset class="appearance-options">
+              <legend>页面外观</legend>
+              <div>
+                <label><input name="theme" type="radio" value="system" checked /><span>跟随系统</span></label>
+                <label><input name="theme" type="radio" value="light" /><span>浅色</span></label>
+                <label><input name="theme" type="radio" value="dark" /><span>深色</span></label>
+              </div>
+            </fieldset>
+          </details>
+          <a class="btn btn-primary btn-sm nav-download" href="#download">下载</a>
+          <button class="icon-button nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-menu" id="nav-toggle">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
           </button>
         </div>
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
         <div class="container hero-grid">
-          <div>
-            <p class="eyebrow">TapTap Maker · 第三方桌面 IDE</p>
-            <h1>在真 Runtime 画面上改 UI，而不是盲猜</h1>
-            <p class="hero-lead">
-              面向 <a href="https://www.taptap.cn" target="_blank" rel="noopener noreferrer">TapTap Maker</a> 的 macOS / Windows 桌面 IDE：真 Runtime 实时编辑、结构草图与预览镜像、图片压缩、新游雷达、交付工作台、素材审计，并开放项目级 MCP 给 AI 使用。
-            </p>
+          <div class="hero-copy">
+            <p class="eyebrow">TAPTAP MAKER · 第三方桌面 IDE</p>
+            <h1>在实机画面中，<br /><span>直接改 UI。</span></h1>
+            <p class="hero-lead">在 TapTap Maker 的游戏运行画面里选中控件、拖动位置、调整样式。不用来回切换窗口，就能继续检查资源、验证预览和准备交付。</p>
             <div class="hero-actions">
-              <a
-                class="btn btn-primary"
-                id="hero-download"
-                href="https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-arm64.pkg"
-                rel="noopener noreferrer"
-                >下载本机安装包</a
-              >
-              <a
-                class="btn btn-secondary"
-                href="https://github.com/AndroidSix/TapMakerWork"
-                target="_blank"
-                rel="noopener noreferrer"
-                >查看源码主仓</a
-              >
+              <a class="btn btn-primary" href="#download">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 13v3h12v-3" /></svg>
+                获取桌面版
+              </a>
+              <a class="btn btn-secondary" href="./radar.html">打开新游雷达 <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="badge-row">
-              <span class="badge">macOS / Windows</span>
-              <span class="badge">开源免费 · MIT</span>
-              <span class="badge">项目级 MCP</span>
-              <span class="badge badge-warn">非 TapTap 官方产品</span>
-            </div>
+            <ul class="badge-row" aria-label="平台和许可">
+              <li>macOS / Windows</li>
+              <li>开源免费 · MIT</li>
+            </ul>
           </div>
 
-          <aside class="viewfinder" aria-label="Runtime 活编示意">
+          <figure class="viewfinder" aria-label="TapMakerWork 工作台界面示意">
             <div class="vf-chrome">
               <div class="vf-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="vf-title">Runtime · scripts/ui/HomePage.lua</div>
-              <div class="vf-live">live-edit</div>
+              <span class="vf-title">TapMakerWork · Studio</span>
+              <span class="vf-live">Runtime 已连接</span>
             </div>
-            <div class="vf-stage">
-              <div class="scene-sky" aria-hidden="true"></div>
-              <div class="scene-ground" aria-hidden="true"></div>
-              <div class="scene-hud-top">
-                <div class="hp-bar" aria-hidden="true"><i></i></div>
-                <div class="coin-chip">12,480</div>
+            <div class="vf-workspace">
+              <div class="vf-sidebar">
+                <strong>控件树</strong>
+                <div>⌄ Canvas</div>
+                <div>　HUD</div>
+                <div class="vf-selected">　BtnStart</div>
               </div>
-              <div class="hit hit-a" aria-hidden="true"></div>
-              <div class="hit hit-b" aria-hidden="true"></div>
-              <div class="hit hit-c" aria-hidden="true"></div>
-              <div class="widget widget-title">关卡标题</div>
-              <div class="widget widget-btn">开始挑战</div>
-              <div class="widget widget-icon">背包</div>
-              <div class="selection" aria-hidden="true">
-                <span class="handle"></span><span class="handle"></span><span class="handle"></span
-                ><span class="handle"></span>
+              <div class="vf-editor">
+                <div class="vf-tab">HomePage.lua</div>
+                <div class="vf-canvas">
+                  <div class="vf-scene">
+                    <svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                      <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#173257" /><stop offset="1" stop-color="#3f777c" /></linearGradient></defs>
+                      <path fill="url(#sky)" d="M0 0h420v260H0z" />
+                      <circle cx="308" cy="75" r="30" fill="#f4d6a0" />
+                      <path fill="#72a8a4" d="M0 170 94 91l56 48 63-63 107 84 48-37 52 28v109H0z" />
+                      <path fill="#397879" d="M0 187c55-35 102-28 169 2s136-34 251-28v99H0z" />
+                      <path fill="#244b58" d="M0 214c58-20 99-10 152 5s107-12 149-16 87 1 119 12v45H0z" />
+                      <path fill="#1b3447" d="M0 239c56-14 121-7 160 1s128-17 260-6v26H0z" />
+                    </svg>
+                    <div class="vf-scene-copy"><b>远山营地</b><span>开始探索</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="vf-inspector">
+                <strong>属性</strong>
+                <code>BtnStart</code>
+                <div>宽度 <code>120</code></div>
+                <div>高度 <code>36</code></div>
+                <div>锚点 <code>center</code></div>
               </div>
             </div>
-            <div class="vf-panel">
-              <div class="vf-panel-block">
-                <strong>WIDGET</strong>
-                <code>BtnStart<br />path: Canvas/Main</code>
-              </div>
-              <div class="vf-panel-block">
-                <strong>STYLE PATCH</strong>
-                <code>SetStyle(size)</code><br />
-                <code class="ok">ui.json · synced</code>
-              </div>
+            <figcaption class="vf-status"><span>视觉草稿 · HomePage.ui.json</span><span>工作台示意</span></figcaption>
+          </figure>
+        </div>
+        <section class="container radar-feature" aria-labelledby="radar-feature-heading">
+          <div class="card radar-feature-card">
+            <svg class="radar-feature-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" /><circle cx="24" cy="24" r="11" /><path d="m24 24 14-14" /><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none" /><circle cx="31" cy="29" r="2" fill="currentColor" stroke="none" />
+            </svg>
+            <div>
+              <p class="card-label">重点功能 · 网页版</p>
+              <h2 id="radar-feature-heading">新游雷达</h2>
+              <p class="radar-feature-description">对照 TapTap 制造、TapTap 商店热门和 Steam 榜单，查看每日上线、赛道分布和评分。无需安装，打开网页即可查看。</p>
             </div>
-          </aside>
+            <a class="btn btn-primary btn-sm" href="./radar.html">查看新游榜单 <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-kicker">01 / WORKSPACE</p>
+            <h2>从画面编辑到项目交付</h2>
+            <p>TapMakerWork 在官方 Maker 工具之上提供可视化工作台，预览、构建和测试码仍由官方环境处理。</p>
+          </header>
+          <div class="feature-grid">
+            <article class="card">
+              <p class="card-label">01 · RUNTIME</p>
+              <h3>在实机画面中编辑</h3>
+              <p>在当前帧里选中控件，拖移、缩放或用键盘微调。视觉草稿写入 <code>*.ui.json</code>，Lua 继续负责行为。</p>
+            </article>
+            <article class="card">
+              <p class="card-label">02 · PREVIEW</p>
+              <h3>对照结构与运行效果</h3>
+              <p>在结构草图、内嵌预览和游戏窗口镜像间切换，同时检查官方预览的状态与日志。</p>
+            </article>
+            <article class="card">
+              <p class="card-label">03 · DELIVERY</p>
+              <h3>管理资源与交付进度</h3>
+              <p>扫描项目资源和界面，跟踪构建就绪状态。Git 面板支持暂存、提交、同步及查看提交图谱。</p>
+            </article>
+            <article class="card">
+              <p class="card-label">04 · EDITOR &amp; MCP</p>
+              <h3>离线编辑，按项目接入 AI</h3>
+              <p>Monaco 编辑器离线可用。项目级 MCP 让 AI 按需读取控件、快照和预览状态，不提供通用命令行。</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="section demo" id="demo">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-kicker">DEMO</p>
-            <h2>核心能力演示</h2>
-            <p>创建于 2026-09-22 · 展示实时编辑、Runtime 接入与 IDE 主流程。</p>
-          </header>
+      <section class="section section-band" id="demo">
+        <div class="container demo-grid">
+          <div>
+            <header class="section-head">
+              <p class="section-kicker">02 / DEMO</p>
+              <h2>看看一次实机编辑</h2>
+              <p>从接入游戏运行环境，到选中、移动控件并检查编辑结果。视频录制于 2026-09-22，界面以实际版本为准。</p>
+            </header>
+            <a class="text-link" href="./assets/demo/tapmakerwork-core-demo.mp4" download>下载演示视频 <span aria-hidden="true">↓</span></a>
+          </div>
           <div class="demo-player">
-            <video controls playsinline preload="metadata" width="1600" height="970" aria-label="TapMakerWork 核心能力演示视频">
-              <source src="./assets/demo/tapmakerwork-core-demo.mp4" type="video/mp4" />
-              你的浏览器不支持 video 标签，请 <a href="./assets/demo/tapmakerwork-core-demo.mp4" download>下载演示视频</a>。
-            </video>
-          </div>
-          <p class="demo-note">
-            若预览未加载，可 <a href="./assets/demo/tapmakerwork-core-demo.mp4">下载本地观看</a>
-            · 说明见主仓 <a href="https://github.com/AndroidSix/TapMakerWork/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>。
-          </p>
-        </div>
-      </section>
-
-      <section class="values">
-        <div class="container">
-          <div class="value-rail">
-            <article class="value-item">
-              <div class="num">01 / 实时编辑</div>
-              <h3>真 Runtime，所见即所得</h3>
-              <p>采样真 Runtime 画面，画面内选控件、拖拽、改样式。</p>
-            </article>
-            <article class="value-item">
-              <div class="num">02 / 结构 + 预览</div>
-              <h3>结构草图 · 预览镜像</h3>
-              <p>结构草图、内嵌预览与真机窗口镜像，减少「改完再盲猜」。</p>
-            </article>
-            <article class="value-item">
-              <div class="num">03 / 交付与 AI</div>
-              <h3>交付一条线 · MCP 接入</h3>
-              <p>环境 / 项目 / 内容 / Runtime / 验证 / 构建就绪度；项目级 MCP 供 AI 读控件。</p>
-            </article>
+            <video controls playsinline preload="none" width="1600" height="970" poster="./assets/demo/core-poster.jpg" src="./assets/demo/tapmakerwork-core-demo.mp4" aria-label="TapMakerWork 核心能力演示视频"></video>
           </div>
         </div>
       </section>
 
-      <section class="section features" id="features">
+      <section class="section" id="tools">
         <div class="container">
           <header class="section-head">
-            <p class="section-kicker">CAPABILITIES</p>
-            <h2>核心能力（对齐主仓说明）</h2>
-            <p>围绕「实时编辑 → 结构预览 → 图片压缩与审计 → 交付与 AI」组织。</p>
+            <p class="section-kicker">03 / TOOLS</p>
+            <h2>内置工具</h2>
+            <p>从桌面版的「工具」菜单打开图片压缩或新游雷达。</p>
           </header>
-
-          <div class="rack">
-            <article class="rack-row">
-              <div class="rack-id">01</div>
-              <div>
-                <h3>可视化与 Runtime</h3>
-                <p>把最终效果和编辑操作放在同一画布，减少改完再盲猜的循环。</p>
-              </div>
-              <ul class="rack-list">
-                <li>真 Runtime 视图：最终帧 + 控件命中框叠加</li>
-                <li>活编：拖移、八向缩放、键盘微调、属性面板</li>
-                <li><code>*.ui.json</code> 视觉草稿；Lua 负责行为</li>
-                <li>Cocos 风格变换快捷键与多选吸附</li>
-                <li>可选项目适配器，入口自动备份</li>
-              </ul>
-            </article>
-
-            <article class="rack-row">
-              <div class="rack-id">02</div>
-              <div>
-                <h3>项目与交付</h3>
-                <p>从打开项目到构建就绪，状态与证据一条线可见。</p>
-              </div>
-              <ul class="rack-list">
-                <li>原创交付工作台：阶段 / Runtime / 构建就绪度</li>
-                <li>VS Code 风格 Git：暂存、提交、同步、提交图谱</li>
-                <li>语义资产审计与全项目 UI 发现</li>
-                <li>官方 Preview 状态、日志与生命周期适配</li>
-                <li>显式远程构建与测试码流程</li>
-              </ul>
-            </article>
-
-            <article class="rack-row">
-              <div class="rack-id">03</div>
-              <div>
-                <h3>桌面与 AI</h3>
-                <p>桌面宿主 + 项目级 MCP，让 AI 读项目与控件，而不是乱敲 Shell。</p>
-              </div>
-              <ul class="rack-list">
-                <li>Electron 宿主，macOS / Windows 安装包</li>
-                <li>发行更新走 GitHub 主仓，支持手动下载回退</li>
-                <li>项目 MCP：文件、转换、快照、Runtime、预览与构建</li>
-                <li>离线内置 Monaco 编辑器，无 CDN 依赖</li>
-                <li>系统 Node.js 发现（PATH / 登录 shell / Homebrew / Volta）</li>
-                <li>工具集：图片压缩、新游雷达看板（见 <a href="#tools">内置工具</a>）</li>
-              </ul>
-            </article>
-
-            <article class="rack-row">
-              <div class="rack-id">04</div>
-              <div>
-                <h3>安全边界</h3>
-                <p>增强官方工作流，而不是替换或重分发官方安装包。</p>
-              </div>
-              <ul class="rack-list">
-                <li>不修改官方 Maker 安装</li>
-                <li>Shell 面板在沙箱验证前有意禁用</li>
-                <li>适配器只写受管 hook，并备份原入口</li>
-                <li>MCP 不提供通用 shell</li>
-                <li>商标归 TapTap 及相关权利人所有</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section tools" id="tools">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-kicker">BUILT-IN TOOLS</p>
-            <h2>内置工具：图片压缩 · 新游雷达</h2>
-            <p>
-              标题栏「工具」即可打开。下面演示以<strong>新游雷达看板</strong>为主，并说明<strong>图片压缩</strong>的用法；创建于 2026-09-24 ·
-              对应 v0.1.2。
-            </p>
-          </header>
-
-          <div class="tool-grid">
-            <article class="tool-card">
-              <p class="tool-kicker">01 · IMAGE COMPRESS</p>
-              <h3>图片压缩工具</h3>
-              <p>
-                批量压缩项目图片，默认走本地引擎（pngquant / jpegoptim / 内置 Jimp），也可选 TinyPNG 优先。结果面板直接看扫描数、压缩数与节省体积，并可一键复制「分批提交」提示给 AI。
-              </p>
-              <ul>
-                <li>命令栏 / 标题栏「工具」→ 图片压缩</li>
-                <li>缩小包体，交付前顺手过一遍</li>
-                <li>TinyPNG API Key 仅存本机，不进项目 git</li>
-              </ul>
-            </article>
-
-            <article class="tool-card">
-              <p class="tool-kicker">02 · NEW GAME RADAR</p>
-              <h3>新游雷达看板</h3>
-              <p>
-                对照 TapTap 制造 / 商店热门 / Steam：每日上线汇总、榜单明细、赛道象限与机会洞察，并支持离线快照与评分分布可视化，方便选题与竞品观察。
-              </p>
-              <ul>
-                <li>每日上线 · 榜单明细 · 雷达洞察</li>
-                <li>分析台 · 可视化（评分分布等）</li>
-                <li>可按日期范围筛选，获取最新排行</li>
-              </ul>
-              <p>
-                <a class="btn btn-primary btn-sm" href="./radar.html">打开网页版新游雷达</a>
-              </p>
-            </article>
-          </div>
-
-          <div class="demo-player tools-player">
-            <video
-              controls
-              playsinline
-              preload="metadata"
-              width="1600"
-              height="900"
-              aria-label="图片压缩与新游雷达工具演示"
-            >
-              <source src="./assets/demo/builtin-tools-compress-radar.mp4" type="video/mp4" />
-              你的浏览器不支持 video 标签，请
-              <a href="./assets/demo/builtin-tools-compress-radar.mp4" download>下载演示视频</a>。
-            </video>
-          </div>
-          <p class="demo-note">
-            录屏演示新游雷达看板（每日上线 / 洞察 / 可视化）；图片压缩同在「工具」菜单。可
-            <a href="./assets/demo/builtin-tools-compress-radar.mp4">下载本地观看</a>
-            · 发行说明见
-            <a
-              href="https://github.com/AndroidSix/TapMakerWork/releases/tag/0.1.2"
-              target="_blank"
-              rel="noopener noreferrer"
-              >0.1.2 Release</a
-            >。
-          </p>
-        </div>
-      </section>
-
-      <section class="section" id="roadmap">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-kicker">ROADMAP</p>
-            <h2>后续开发计划（规划中）</h2>
-            <p>
-              下列能力<strong>尚未全部实现</strong>，进度以主仓
-              <a
-                href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/ROADMAP.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >docs/ROADMAP.md</a
-              >
-              与发行说明为准。
-            </p>
-          </header>
-
-          <div class="road-grid">
-            <article class="road-card">
-              <h3>资源与构建优化</h3>
-              <p>减小包体、清理冗余、降低抄袭成本。</p>
-              <ul>
-                <li>无用资源删除（引用审计后安全清理）</li>
-                <li>代码混淆 / 加固（兼容官方构建链）</li>
-              </ul>
-            </article>
-            <article class="road-card">
-              <h3>开发经验与 AI 提效</h3>
-              <p>把坑位、提示词与模板沉淀进 IDE。</p>
-              <ul>
-                <li>Maker 常见坑位与交付清单</li>
-                <li>AI 开发技巧与工作流</li>
-                <li>Skills / 工程模板（Claude / Cursor / Codex）</li>
-              </ul>
-            </article>
-            <article class="road-card">
-              <h3>多平台打包（规划）</h3>
-              <p>向导、预设与检查清单，不替代官方上架。</p>
-              <ul>
-                <li>H5 / Web 导出</li>
-                <li>Android APK 打包与签名引导</li>
-                <li>iOS 导出与上架检查</li>
-                <li>桌面游戏包、抖音 / 微信等小游戏向导</li>
-              </ul>
-            </article>
-            <article class="road-card">
-              <h3>游戏工程能力（规划）</h3>
-              <p>模板 + 文档 + 可选工具，合规以官方为准。</p>
-              <ul>
-                <li>UI 安全区域 / 异形屏检查</li>
-                <li>反作弊、强更新、存档回退</li>
-                <li>排行榜、广告接入标杆模板</li>
-              </ul>
-            </article>
-          </div>
-          <p class="road-note">
-            优先级可在交流群 1124103038 讨论。多平台能否导出取决于 TapTap Maker / 官方构建能力与各平台资质。
-          </p>
-        </div>
-      </section>
-
-      <section class="section" id="arch">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-kicker">ARCHITECTURE</p>
-            <h2>组合官方能力，本地桥接可视化</h2>
-            <p>官方 CLI / Runtime 仍是预览、构建与测试码的权威；TapMakerWork 只做编排与增强。</p>
-          </header>
-
-          <div class="arch-panel">
-            <div class="arch-flow">
-              <div class="arch-node primary">Electron 桌面 / 控制台</div>
-              <div class="arch-arrow" aria-hidden="true"></div>
-              <div class="arch-node primary">Studio 可视化 IDE</div>
-              <div class="arch-arrow" aria-hidden="true"></div>
-              <div class="arch-node">本地 Editor Bridge（127.0.0.1）</div>
-              <div class="arch-arrow" aria-hidden="true"></div>
-              <div class="arch-split">
-                <div class="arch-node official">官方 Maker CLI</div>
-                <div class="arch-node">项目适配器（可选）</div>
-                <div class="arch-node">Project MCP</div>
-              </div>
+          <article class="card">
+            <p class="card-label">IMAGE COMPRESSION</p>
+            <h3>批量压缩图片</h3>
+            <p>扫描项目图片，查看压缩数量和节省体积；默认走本地引擎，也可选 TinyPNG，API Key 仅保存在本机。</p>
+          </article>
+          <details class="disclosure">
+            <summary>观看内置工具演示</summary>
+            <div class="demo-player">
+              <video controls playsinline preload="none" width="1600" height="900" src="./assets/demo/builtin-tools-compress-radar.mp4" aria-label="新游雷达与内置工具演示视频"></video>
             </div>
-            <p class="arch-note">Preview / 构建 / 测试码依赖你本机已安装的官方 Maker 环境</p>
-          </div>
+            <p><a class="text-link" href="./assets/demo/builtin-tools-compress-radar.mp4" download>下载工具演示视频</a> · 录制于 2026-09-24</p>
+          </details>
         </div>
       </section>
 
-      <section class="section download" id="download">
+      <section class="section section-band" id="download">
         <div class="container">
           <header class="section-head">
-            <p class="section-kicker">DOWNLOAD</p>
-            <h2>获取安装包</h2>
-            <p>
-              按你的系统选择对应安装包。协作与 PR 只认
-              <strong>GitHub 主仓</strong>；Gitee 仅作国内镜像下载。
-            </p>
+            <p class="section-kicker">04 / DOWNLOAD</p>
+            <h2>获取桌面版</h2>
+            <p>支持 macOS 和 Windows。安装包版本由 <a id="dl-release-link" href="https://github.com/AndroidSix/TapMakerWork/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 同步<span id="dl-version"></span>。</p>
           </header>
-
-          <div class="dl-grid">
-            <div class="dl-main">
-              <p class="dl-detected" id="dl-detected" aria-live="polite">正在识别当前设备…</p>
-              <h3 id="dl-title">推荐安装包</h3>
-              <p id="dl-desc">
-                根据系统与芯片自动推荐。若识别不准，请在下方按平台手动选择。
-              </p>
-
-              <div class="dl-actions">
-                <a
-                  class="btn btn-primary"
-                  id="dl-primary"
-                  href="https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-arm64.pkg"
-                  rel="noopener noreferrer"
-                  >下载本机安装包</a
-                >
-                <a
-                  class="btn btn-secondary"
-                  href="https://github.com/AndroidSix/TapMakerWork/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >全部版本 / Assets</a
-                >
-                <a
-                  class="btn btn-secondary"
-                  href="https://gitee.com/AndroidSUP/tap-maker-work/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Gitee 镜像</a
-                >
-              </div>
-
-              <div class="dl-platforms" role="list">
-                <article class="dl-plat" data-plat="mac-arm64" role="listitem">
-                  <div class="dl-plat-top">
-                    <h4>macOS · Apple 芯片</h4>
-                    <span class="dl-plat-tag">arm64</span>
-                  </div>
-                  <p class="dl-file"><code>TapMakerWork-0.1.4-mac-arm64.pkg</code></p>
-                  <p>适用于 M1 / M2 / M3 / M4 等 Apple Silicon Mac。请下 <strong>.pkg</strong>，不要用旧版 .dmg。</p>
-                  <a
-                    class="btn btn-secondary btn-sm"
-                    href="https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-arm64.pkg"
-                    rel="noopener noreferrer"
-                    data-dl="mac-arm64"
-                    >下载 .pkg</a
-                  >
-                </article>
-
-                <article class="dl-plat" data-plat="mac-x64" role="listitem">
-                  <div class="dl-plat-top">
-                    <h4>macOS · Intel</h4>
-                    <span class="dl-plat-tag">x64</span>
-                  </div>
-                  <p class="dl-file"><code>TapMakerWork-0.1.4-mac-x64.pkg</code></p>
-                  <p>适用于 Intel 处理器 Mac；Rosetta 用户也可优先选 arm64。</p>
-                  <a
-                    class="btn btn-secondary btn-sm"
-                    href="https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-x64.pkg"
-                    rel="noopener noreferrer"
-                    data-dl="mac-x64"
-                    >下载 .pkg</a
-                  >
-                </article>
-
-                <article class="dl-plat" data-plat="windows-x64" role="listitem">
-                  <div class="dl-plat-top">
-                    <h4>Windows</h4>
-                    <span class="dl-plat-tag">x64</span>
-                  </div>
-                  <p class="dl-file"><code>TapMakerWork-0.1.4-windows-x64.exe</code></p>
-                  <p>64 位安装向导（NSIS）。32 位系统暂不支持。</p>
-                  <a
-                    class="btn btn-secondary btn-sm"
-                    href="https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-windows-x64.exe"
-                    rel="noopener noreferrer"
-                    data-dl="windows-x64"
-                    >下载 .exe</a
-                  >
-                </article>
-              </div>
-
-              <div class="dl-meta">
-                当前版本 <strong id="dl-version">v0.1.4</strong> ·
-                <a id="dl-release-link" href="https://github.com/AndroidSix/TapMakerWork/releases/tag/v0.1.4" target="_blank" rel="noopener noreferrer">Release 页</a>
-                · 镜像 Gitee<br />
-                主仓 · github.com/AndroidSix/TapMakerWork · 镜像 · gitee.com/AndroidSUP/tap-maker-work
-              </div>
-            </div>
-
-            <div class="dl-side">
-              <div class="dl-card">
-                <h4>给分发者：能不能给普通用户？</h4>
-                <p>
-                  <strong>已正式签名</strong>（Mac：Developer ID + 公证；Win：Authenticode）→
-                  <strong>可以</strong>对外提供，安装体验接近正常软件。
-                </p>
-                <p>
-                  <strong>本机一键打包、未配证书</strong> →
-                  <strong>不要对外发</strong>，仅限自己 / 团队内部 QA。开发态
-                  <code>npm run dev</code> 也不要当安装包发。
-                </p>
-                <p>
-                  自有代码 + 正规依赖打包<strong>不涉及侵权</strong>。「没签名」只表示系统还不信任发布者身份，不是违法。请使用自己的证书，勿用他人证书或伪造签名。
-                </p>
-              </div>
-
-              <div class="dl-card">
-                <h4>未签名包时用户会看到</h4>
-                <p>
-                  <strong>macOS</strong>：「无法验证开发者」「已损坏」——需右键打开或清隔离属性；屏幕录制 / 辅助功能授权可能不稳，自动更新不可靠。
-                </p>
-                <p>
-                  <strong>Windows</strong>：SmartScreen「已保护你的电脑」——需「更多信息 → 仍要运行」；部分杀软可能误报。
-                </p>
-                <p>
-                  请下载带版本号的<strong>正式 Release</strong>安装包。若系统拦截，说明当前文件不是已签名正式版，请改从 GitHub
-                  Releases 重新下载，不要使用同事私自打包的 QA 文件。
-                </p>
-              </div>
-
-              <div class="dl-card">
-                <h4>下载页 / 群公告可直接粘贴</h4>
-                <p class="dl-quote">
-                  请下载带版本号的正式 Release 安装包。若系统提示无法验证开发者或 SmartScreen
-                  拦截，说明当前文件不是已签名正式版，请改从官方 Release 重新下载，不要用同事私自打包的 QA
-                  文件。
-                </p>
-                <p>
-                  完整自检与签名配置见
-                  <a
-                    href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/DESKTOP_RELEASE.md"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >docs/DESKTOP_RELEASE.md</a
-                  >。
-                </p>
-              </div>
-
-              <div class="dl-card">
-                <h4>macOS 安装受限时怎么办？</h4>
-                <p>
-                  macOS 请下载 <strong>.pkg</strong>（不要用旧版 .dmg）。未签名包被拦截后，到「系统设置 → 隐私与安全性」点
-                  <strong>「仍要打开」</strong>。若设置里没有该按钮，请改用<strong>源码本地打包</strong>。
-                </p>
-                <p>
-                  步骤（详见主仓
-                  <a href="https://github.com/AndroidSix/TapMakerWork/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
-                  与
-                  <a href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/DESKTOP_RELEASE.md" target="_blank" rel="noopener noreferrer">DESKTOP_RELEASE.md</a>）：
-                </p>
-                <p class="dl-quote">
-                  1. 安装 Node.js（建议 LTS / 22+）<br />
-                  2. <code>git clone https://github.com/AndroidSix/TapMakerWork.git</code><br />
-                  3. <code>cd TapMakerWork &amp;&amp; npm install</code><br />
-                  4. 仅想先跑起来：可双击 <code>outputs/launchers/TapMakerWork-macOS.command</code>，或 <code>npm run dev</code><br />
-                  5. 自己打安装包：macOS 执行 <code>npm run dist:mac</code>（或 <code>npm run package:ide:mac</code>）<br />
-                  6. 产物目录 <code>outputs/installers</code>，打开 <code>TapMakerWork-*-mac-*.pkg</code> 安装
-                </p>
-                <p>
-                  若仍被隔离属性拦住，可在终端对 App 执行
-                  <code>xattr -dr com.apple.quarantine /Applications/TapMakerWork.app</code>
-                  后再启动。自打未签名包仅建议<strong>本机/团队自用</strong>；对外分发请用已签名（含公证）的正式 Release。
-                </p>
-                <p>
-                  Windows：SmartScreen 提示时选「更多信息 → 仍要运行」；无证书时同样建议源码 <code>npm run dist:win</code> / <code>npm run package:ide:win</code>。
-                </p>
-              </div>
-
-              <div class="dl-card">
-                <h4>从源码启动</h4>
-                <p>
-                  一键启动器：macOS 双击 <code>outputs/launchers/TapMakerWork-macOS.command</code>，Windows 双击
-                  <code>outputs/launchers/TapMakerWork-Windows.cmd</code>（首次会装依赖，可记住上次 Maker 项目）。
-                </p>
-                <p>
-                  命令行：<code>npm install</code> 后 <code>npm run dev:web</code> →
-                  <code>http://127.0.0.1:4173</code>；桌面宿主 <code>npm run dev</code>。打包见上一张卡片。
-                </p>
-              </div>
-            </div>
+          <div class="feature-grid platform-grid">
+            <article class="card dl-plat" data-plat="mac-arm64">
+              <p class="card-label">macOS · ARM64</p>
+              <h3>Apple 芯片</h3>
+              <p>适用于搭载 Apple 芯片的 Mac。</p>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/AndroidSix/TapMakerWork/releases/latest">查看安装包</a>
+            </article>
+            <article class="card dl-plat" data-plat="mac-x64">
+              <p class="card-label">macOS · X64</p>
+              <h3>Intel 芯片</h3>
+              <p>适用于搭载 Intel 处理器的 Mac。</p>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/AndroidSix/TapMakerWork/releases/latest">查看安装包</a>
+            </article>
+            <article class="card dl-plat" data-plat="windows-x64">
+              <p class="card-label">WINDOWS · X64</p>
+              <h3>Windows 64 位</h3>
+              <p>64 位安装向导，不支持 32 位系统。</p>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/AndroidSix/TapMakerWork/releases/latest">查看安装包</a>
+            </article>
           </div>
+          <div class="download-meta">
+            <p id="dl-detected" aria-live="polite">请选择与设备匹配的安装包。</p>
+            <a class="text-link" href="https://gitee.com/AndroidSUP/tap-maker-work/releases" target="_blank" rel="noopener noreferrer">Gitee 镜像 <span aria-hidden="true">↗</span></a>
+          </div>
+          <details class="disclosure">
+            <summary>安装遇到拦截？查看安装与源码启动说明</summary>
+            <p>macOS 请选 <code>.pkg</code>，Windows 请选 <code>.exe</code>。遇到系统拦截时，先确认文件来自项目发行页。未签名的自行打包产物仅建议本机或团队测试；对外分发请按发布指南配置签名。</p>
+            <p>从源码启动：克隆主仓，安装 Node.js 22+，运行 <code>npm install</code> 和 <code>npm run dev</code>。也可以使用源码仓 <code>outputs/launchers</code> 中的启动器。</p>
+            <p><a class="text-link" href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/DESKTOP_RELEASE.md" target="_blank" rel="noopener noreferrer">阅读桌面版发布指南</a></p>
+          </details>
         </div>
       </section>
 
       <section class="section" id="community">
-        <div class="container split-2">
-          <div class="panel">
-            <h3>社区交流</h3>
-            <p>TapMakerWork 工具交流群：优先级投票、坑位讨论、用法答疑。</p>
-            <p class="meta-line">群名称：TapMakerWork工具交流群<br />群号：1124103038</p>
+        <div class="container feature-grid">
+          <article class="card">
+            <p class="section-kicker">05 / COMMUNITY</p>
+            <h2>社区交流</h2>
+            <p>用法答疑、功能建议与缺陷反馈。TapMakerWork 工具交流群：<strong>1124103038</strong>。</p>
             <div class="link-row">
-              <a
-                class="link-chip"
-                href="https://qm.qq.com/q/OCt1HAmHK2"
-                target="_blank"
-                rel="noopener noreferrer"
-                >一键入群</a
-              >
-              <a
-                class="link-chip"
-                href="https://github.com/AndroidSix/TapMakerWork/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues</a
-              >
+              <a class="btn btn-secondary btn-sm" href="https://qm.qq.com/q/OCt1HAmHK2" target="_blank" rel="noopener noreferrer">加入 QQ 群</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/AndroidSix/TapMakerWork/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
             </div>
-            <p class="sponsor-note">桌面版：标题栏「交流群」、命令栏「一键入群」、设置 →「社区交流」均可跳转。</p>
-          </div>
-
-          <div class="panel" id="sponsor">
-            <h3>自愿赞助</h3>
-            <p>收入用于持续维护、打包与发行。不赞助也能使用全部开源能力。收款码以 GitHub 主仓 README 为准。</p>
+          </article>
+          <article class="card" id="sponsor">
+            <h2>自愿赞助</h2>
+            <p>赞助用于维护和发行，不影响开源功能或使用权限。收款码以主仓 README 为准。</p>
             <div class="sponsor-qr">
-              <figure>
-                <img src="./assets/wechat-pay.png" alt="微信自愿赞助收款码" width="180" height="180" loading="lazy" />
-                <figcaption>微信扫码</figcaption>
-              </figure>
-              <figure>
-                <img src="./assets/alipay.png" alt="支付宝自愿赞助收款码" width="180" height="180" loading="lazy" />
-                <figcaption>支付宝扫码</figcaption>
-              </figure>
+              <figure><img src="./assets/wechat-pay.png" alt="微信自愿赞助收款码" width="180" height="180" loading="lazy" /><figcaption>微信</figcaption></figure>
+              <figure><img src="./assets/alipay.png" alt="支付宝自愿赞助收款码" width="180" height="180" loading="lazy" /><figcaption>支付宝</figcaption></figure>
             </div>
-            <p class="sponsor-note">请勿将赞助理解为购买许可证或激活码；项目不在 GitHub 通过私聊售卖软件。</p>
-          </div>
+          </article>
         </div>
-      </section>
-
-      <section class="section" id="boundary">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-kicker">BOUNDARY</p>
-            <h2>请先读清产品边界</h2>
-            <p>这是社区增强工具，不是 TapTap 官方 IDE，也不分发官方安装包。</p>
-          </header>
-          <ul class="boundary-list">
-            <li>
-              <strong>非官方产品</strong>
-              <span>在官方 Maker CLI / Runtime 之上做可视化与交付增强。</span>
-            </li>
-            <li>
-              <strong>不修改官方安装</strong>
-              <span>预览、构建、测试码仍依赖你本机的官方环境。</span>
-            </li>
-            <li>
-              <strong>适配器可选且可回退</strong>
-              <span>只写受管 hook，原入口备份到 <code>.tapmakerwork/backups</code>。</span>
-            </li>
-            <li>
-              <strong>赞助自愿</strong>
-              <span>MIT 开源，不设付费墙；赞助不绑定任何功能或授权。</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-
-      <section class="section" id="credits">
-        <div class="container">
-          <header class="section-head">
-            <p class="section-kicker">CREDITS</p>
-            <h2>借鉴与鸣谢</h2>
-            <p>本项目在产品形态与工程实现上借鉴了下列开源工作，谨致谢意。版权归原作者所有；TapMakerWork 为独立第三方工具，与其无官方关联。</p>
-          </header>
-          <div class="panel">
-            <h3>Kaying Codex</h3>
-            <p>在桌面 IDE 工作台形态、内嵌预览与本地 Runtime 集成等思路上有所参考。</p>
-            <div class="link-row">
-              <a class="link-chip" href="https://gitcode.com/kayingai/kaying-codex" target="_blank" rel="noopener noreferrer">仓库 · kayingai/kaying-codex</a>
-              <a class="link-chip" href="https://gitcode.com/kayingai/kaying-codex/commit/fbc60cab953b85181d15709635b09be20ccfe8de?ref=main" target="_blank" rel="noopener noreferrer">参考提交 · fbc60cab</a>
-            </div>
-            <p class="sponsor-note">若您是相关权利人并希望调整致谢表述，请通过 GitHub Issue 联系。</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="repos">
-        <div class="container">
-          <div class="panel">
-            <h3>仓库与协作</h3>
-            <p>功能讨论、缺陷反馈、Pull Request 一律走 <strong>GitHub 主仓</strong>。Gitee 镜像上的改动不会被合并。</p>
-            <div class="link-row">
-              <a
-                class="link-chip"
-                href="https://github.com/AndroidSix/TapMakerWork"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub 主仓</a
-              >
-              <a
-                class="link-chip"
-                href="https://gitee.com/AndroidSUP/tap-maker-work"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Gitee 镜像</a
-              >
-              <a
-                class="link-chip"
-                href="https://github.com/AndroidSix/TapMakerWork/blob/main/CONTRIBUTING.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >贡献指南</a
-              >
-              <a
-                class="link-chip"
-                href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/ARCHITECTURE.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >架构说明</a
-              >
-              <a
-                class="link-chip"
-                href="https://github.com/AndroidSix/tapmakerwork-site"
-                target="_blank"
-                rel="noopener noreferrer"
-                >本站源码</a
-              >
-            </div>
-          </div>
+        <div class="container project-notes">
+          <details class="disclosure" id="roadmap">
+            <summary>后续开发计划</summary>
+            <p>计划包含资源整理、工程模板、交付检查与多平台导出向导。进展见 <a href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/ROADMAP.md">主仓路线图</a>。</p>
+          </details>
+          <details class="disclosure" id="arch">
+            <summary>架构说明</summary>
+            <p>桌面端通过本地桥接连接 Studio、官方 Maker CLI、可选项目适配器与项目 MCP。预览、构建和测试码仍依赖官方 Maker 环境。参见 <a href="https://github.com/AndroidSix/TapMakerWork/blob/main/docs/ARCHITECTURE.md">架构文档</a>。</p>
+          </details>
+          <details class="disclosure" id="boundary">
+            <summary>产品边界</summary>
+            <p>TapMakerWork 是社区维护的第三方工具，不是 TapTap 官方产品，不修改或分发官方安装包。可选适配器只写入受管 hook，原入口备份在 <code>.tapmakerwork/backups</code>。</p>
+          </details>
+          <details class="disclosure" id="credits">
+            <summary>借鉴与鸣谢</summary>
+            <p>IDE 工作台、嵌入预览及本地 Runtime 集成参考了 <a href="https://gitcode.com/kayingai/kaying-codex">Kaying Codex</a>（<a href="https://gitcode.com/kayingai/kaying-codex/commit/fbc60cab953b85181d15709635b09be20ccfe8de?ref=main">参考提交</a>）。版权归原作者，TapMakerWork 与其无官方关联。</p>
+          </details>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" id="repos">
       <div class="container footer-inner">
-        <p>
-          TapMakerWork · TapTap Maker 第三方桌面 IDE<br />
-          非 TapTap 官方产品 · MIT License
-        </p>
-        <p>
-          <a href="https://androidsix.github.io/tapmakerwork-site/" target="_blank" rel="noopener noreferrer">官网</a>
-          ·
-          <a href="https://github.com/AndroidSix/TapMakerWork" target="_blank" rel="noopener noreferrer">主仓 GitHub</a>
-          ·
-          <a href="https://gitee.com/AndroidSUP/tap-maker-work" target="_blank" rel="noopener noreferrer">镜像 Gitee</a>
-        </p>
+        <p><strong>TapMakerWork</strong><br />非 TapTap 官方产品 · MIT License</p>
+        <nav class="link-row" aria-label="仓库与协作">
+          <a href="https://github.com/AndroidSix/TapMakerWork">GitHub 源码</a>
+          <a href="https://gitee.com/AndroidSUP/tap-maker-work">Gitee 镜像</a>
+          <a href="https://github.com/AndroidSix/TapMakerWork/blob/main/CONTRIBUTING.md">贡献指南</a>
+          <a href="https://github.com/AndroidSix/tapmakerwork-site">本站源码</a>
+        </nav>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var toggle = document.getElementById("theme-toggle");
-        var label = document.getElementById("theme-label");
-        var icon = document.getElementById("theme-icon");
-        var order = ["system", "light", "dark"];
-        var names = { system: "自动", light: "浅色", dark: "深色" };
-        var icons = {
-          system:
-            '<rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 20h8M12 17v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-          light:
-            '<circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-          dark:
-            '<path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 7.8 7.8 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/>',
-        };
-
-        function readMode() {
-          try {
-            return localStorage.getItem("tmw-theme") || "system";
-          } catch (e) {
-            return "system";
-          }
-        }
-
-        function applyMode(mode) {
-          if (mode === "light" || mode === "dark") {
-            root.setAttribute("data-theme", mode);
-          } else {
-            root.removeAttribute("data-theme");
-          }
-          if (label) label.textContent = names[mode] || names.system;
-          if (icon) icon.innerHTML = icons[mode] || icons.system;
-          if (toggle) {
-            toggle.setAttribute("data-mode", mode);
-            toggle.setAttribute("aria-label", "主题：" + (names[mode] || names.system) + "，点击切换");
-            toggle.setAttribute("title", "主题：" + (names[mode] || names.system) + " · 点击切换");
-          }
-          try {
-            localStorage.setItem("tmw-theme", mode);
-          } catch (e) {}
-        }
-
-        applyMode(readMode());
-
-        if (toggle) {
-          toggle.addEventListener("click", function () {
-            var current = readMode();
-            var next = order[(order.indexOf(current) + 1) % order.length];
-            applyMode(next);
-          });
-        }
-
-        var navToggle = document.getElementById("nav-toggle");
-        var menu = document.getElementById("nav-menu");
-        if (navToggle && menu) {
-          navToggle.addEventListener("click", function () {
-            var open = menu.classList.toggle("open");
-            navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-          });
-          menu.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-              menu.classList.remove("open");
-              navToggle.setAttribute("aria-expanded", "false");
-            });
-          });
-        }
-
-        /* —— 安装包：data/release.json + 设备识别 —— */
-        var PLAT_META = {
-          "mac-arm64": {
-            os: "macOS",
-            chip: "Apple 芯片",
-            file: "TapMakerWork-0.1.4-mac-arm64.pkg",
-            url: "https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-arm64.pkg",
-            btn: "下载 macOS (Apple) .pkg",
-            desc: "为你推荐 Apple Silicon 的 PKG 安装包。",
-          },
-          "mac-x64": {
-            os: "macOS",
-            chip: "Intel",
-            file: "TapMakerWork-0.1.4-mac-x64.pkg",
-            url: "https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-mac-x64.pkg",
-            btn: "下载 macOS (Intel) .pkg",
-            desc: "为你推荐 Intel Mac 的 PKG 安装包。",
-          },
-          "windows-x64": {
-            os: "Windows",
-            chip: "x64",
-            file: "TapMakerWork-0.1.4-windows-x64.exe",
-            url: "https://github.com/AndroidSix/TapMakerWork/releases/download/v0.1.4/TapMakerWork-0.1.4-windows-x64.exe",
-            btn: "下载 Windows .exe",
-            desc: "为你推荐 64 位 Windows 安装向导。",
-          },
-        };
-        var recommendedKey = null;
-
-        function applyRelease(data) {
-          if (!data || !data.assets) return;
-          var tag = data.tag || ("v" + (data.version || ""));
-          Object.keys(PLAT_META).forEach(function (key) {
-            var asset = data.assets[key];
-            if (!asset) return;
-            PLAT_META[key].file = asset.file;
-            PLAT_META[key].url = asset.url;
-            var card = document.querySelector('.dl-plat[data-plat="' + key + '"]');
-            if (!card) return;
-            var fileEl = card.querySelector(".dl-file code");
-            if (fileEl) fileEl.textContent = asset.file;
-            var link = card.querySelector("a[data-dl]");
-            if (link) link.setAttribute("href", asset.url);
-          });
-          var ver = document.getElementById("dl-version");
-          if (ver) ver.textContent = tag;
-          var rel = document.getElementById("dl-release-link");
-          if (rel && data.url) rel.setAttribute("href", data.url);
-          if (recommendedKey) markRecommended(recommendedKey);
-        }
-
-        function markRecommended(key) {
-          recommendedKey = key;
-          document.querySelectorAll(".dl-plat").forEach(function (el) {
-            el.classList.toggle("is-recommended", el.getAttribute("data-plat") === key);
-          });
-          var meta = PLAT_META[key];
-          var title = document.getElementById("dl-title");
-          var desc = document.getElementById("dl-desc");
-          var primary = document.getElementById("dl-primary");
-          var detected = document.getElementById("dl-detected");
-          if (!meta) return;
-          if (title) title.textContent = "推荐 · " + meta.os + " " + meta.chip;
-          if (desc) desc.textContent = meta.desc + " 文件：" + meta.file;
-          if (primary) {
-            primary.textContent = meta.btn;
-            if (meta.url) {
-              primary.setAttribute("href", meta.url);
-              primary.removeAttribute("target");
-            }
-          }
-          var hero = document.getElementById("hero-download");
-          if (hero && meta.url) {
-            hero.setAttribute("href", meta.url);
-            hero.textContent = meta.btn;
-            hero.removeAttribute("target");
-          }
-          var navDl = document.getElementById("nav-download");
-          if (navDl && meta.url) {
-            navDl.setAttribute("href", meta.url);
-            navDl.textContent = meta.btn;
-            navDl.removeAttribute("target");
-          }
-          if (detected) {
-            detected.textContent = "当前设备：" + meta.os + " · " + meta.chip;
-            detected.setAttribute("data-state", "ok");
-          }
-        }
-
-        function resolveMacArch() {
-          return new Promise(function (resolve) {
-            try {
-              var uad = navigator.userAgentData;
-              if (uad && typeof uad.getHighEntropyValues === "function") {
-                uad.getHighEntropyValues(["architecture"]).then(function (values) {
-                  if (values && values.architecture === "arm") return resolve("arm");
-                  if (values && values.architecture === "x86") return resolve("x64");
-                  resolve(macWebGlArch());
-                }, function () {
-                  resolve(macWebGlArch());
-                });
-                return;
-              }
-            } catch (e) {}
-            resolve(macWebGlArch());
-          });
-        }
-
-        function macWebGlArch() {
-          try {
-            var canvas = document.createElement("canvas");
-            var gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-            if (!gl) return "arm";
-            var ext = gl.getExtension("WEBGL_debug_renderer_info");
-            var renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "") : "";
-            if (/Apple M|Apple GPU|Apple\s/i.test(renderer)) return "arm";
-            if (/Intel|AMD|NVIDIA|GeForce|Radeon/i.test(renderer)) return "x64";
-          } catch (e) {}
-          return "arm";
-        }
-
-        function detectAndApply() {
-          var ua = navigator.userAgent || "";
-          var platform = String(navigator.platform || "");
-          var detected = document.getElementById("dl-detected");
-
-          if (/Windows/i.test(ua) || /Win/i.test(platform)) {
-            markRecommended("windows-x64");
-            return;
-          }
-          if (/iPhone|iPad|iPod/i.test(ua)) {
-            if (detected) {
-              detected.textContent = "当前为 iOS 浏览器，桌面安装包请用 Mac / Windows 下载";
-              detected.setAttribute("data-state", "warn");
-            }
-            return;
-          }
-          if (/Android/i.test(ua)) {
-            if (detected) {
-              detected.textContent = "当前为 Android，请用 Mac / Windows 下载桌面版";
-              detected.setAttribute("data-state", "warn");
-            }
-            return;
-          }
-          if (/Macintosh|Mac OS X|Mac/i.test(ua) || /Mac/i.test(platform)) {
-            resolveMacArch().then(function (arch) {
-              markRecommended(arch === "x64" ? "mac-x64" : "mac-arm64");
-            });
-            return;
-          }
-          if (/Linux/i.test(ua) || /Linux/i.test(platform)) {
-            if (detected) {
-              detected.textContent = "当前为 Linux，暂无官方包，请用 Mac / Windows";
-              detected.setAttribute("data-state", "warn");
-            }
-            return;
-          }
-          if (detected) {
-            detected.textContent = "未能识别系统，请在下方手动选择安装包";
-            detected.setAttribute("data-state", "warn");
-          }
-        }
-
-        detectAndApply();
-        fetch("data/release.json", { cache: "no-cache" })
-          .then(function (res) {
-            if (!res.ok) throw new Error("release.json " + res.status);
-            return res.json();
-          })
-          .then(applyRelease)
-          .catch(function () {});
-      })();
-    </script>
   </body>
 </html>

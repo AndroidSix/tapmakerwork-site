@@ -28,8 +28,10 @@ TapMakerWork（TapTap Maker 第三方桌面 IDE）产品官网静态站。
 ```text
 index.html                      # 单页官网
 radar.html                      # 新游雷达网页版
-css/styles.css                  # 样式（对齐 design-system 紫/粉）
+css/styles.css                  # 与桌面 IDE 对齐的灰蓝主题与共用组件
 css/radar.css                   # 雷达看板
+js/site.js                      # 共用外观设置与移动导航
+js/download.js                  # 安装包版本与设备推荐
 js/radar-core.js                # 与桌面端对齐的计算
 js/radar-app.js                 # 看板交互
 data/                           # 榜单快照 + 安装包版本
@@ -93,14 +95,14 @@ git push origin main
 
 ## 视觉说明
 
-- Token 对齐主仓 `design-system/tapmakerwork`（主紫 `#7C3AED`、强调粉 `#EC4899`）
-- 主题：默认**跟随系统**，导航栏可手动切换「自动 / 浅色 / 深色」
-- Hero 右侧为 CSS 绘制的 Runtime 活编示意（无外链截图）
+- 配色对齐桌面 IDE（中性灰背景、灰色面板、蓝色操作按钮）
+- 首页与新游雷达默认**跟随系统**，系统切换时实时更新；导航栏「外观」可选跟随系统 / 浅色 / 深色，手动设置保存在当前浏览器并在两页共享
+- 首页首屏展示随页面外观变化的工作台示意；演示视频来自已有录屏
 - 字体使用系统栈优先，避免国内环境访问 Google Fonts 失败
 
 ## 文案口径
 
 - 主仓 / Issue / PR：**GitHub** `AndroidSix/TapMakerWork`
 - Gitee：国内镜像下载
-- 当前安装包版本：**v0.1.4**（由 `data/release.json` 驱动；CI 从 GitHub Releases 自动同步）
+- 当前安装包版本由 `data/release.json` 驱动；同步数据不可用时，下载入口回退到 GitHub Releases
 - 含社区 QQ 群、内置工具介绍（图片压缩 / 新游雷达）与后续开发计划摘要
